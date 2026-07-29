@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact S-5!</title>
+<!-- DEMO ONLY: non-functional replica of S-5!'s contact form for a CustomGPT sales demo. Submits nothing; no data leaves the page. -->
+<style>
+  :root{ --gold:#F2A900; --gold-dark:#D99500; --ink:#1b1b1b; --line:#e4e4e7; --muted:#6b7280; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#f4f5f7; color:var(--ink); line-height:1.45;
+    display:flex; justify-content:center; padding:24px 16px;
+  }
+  .card{
+    width:100%; max-width:600px; background:#fff; border-radius:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,.08); overflow:hidden;
+  }
+  .bar{ height:6px; background:linear-gradient(90deg,var(--gold),#ffd166); }
+  .head{ padding:26px 30px 8px; }
+  .wordmark{ font-weight:800; font-size:22px; letter-spacing:.5px; }
+  .wordmark .g{ color:var(--gold); }
+  .wordmark .tag{ font-size:13px; font-style:italic; color:var(--muted); font-weight:600; margin-left:8px; }
+  h1{ font-size:26px; margin:14px 0 6px; }
+  .sub{ color:var(--muted); font-size:14.5px; margin:0; }
+  form{ padding:20px 30px 30px; }
+  .row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .row{ grid-template-columns:1fr; } }
+  .field{ margin-bottom:16px; }
+  label{ display:block; font-size:13.5px; font-weight:700; margin-bottom:6px; color:#333; }
+  .req{ color:var(--gold-dark); }
+  input,select,textarea{
+    width:100%; padding:13px 14px; font-size:15px; font-family:inherit; color:var(--ink);
+    border:1.5px solid var(--line); border-radius:10px; background:#fff; transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{ min-height:104px; resize:vertical; }
+  input:focus,select:focus,textarea:focus{
+    outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(242,169,0,.18);
+  }
+  select{ appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px; }
+  button{
+    margin-top:6px; width:100%; padding:15px; font-size:16px; font-weight:800; color:#1b1b1b;
+    background:var(--gold); border:none; border-radius:10px; cursor:pointer; transition:background .15s, transform .05s;
+  }
+  button:hover{ background:var(--gold-dark); }
+  button:active{ transform:translateY(1px); }
+  .success{ display:none; padding:60px 30px; text-align:center; }
+  .success .check{ width:64px; height:64px; border-radius:50%; background:var(--gold); display:inline-flex; align-items:center; justify-content:center; margin-bottom:18px; }
+  .success h2{ margin:0 0 6px; font-size:22px; }
+  .success p{ color:var(--muted); margin:0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="bar"></div>
+    <div id="formWrap">
+      <div class="head">
+        <div class="wordmark"><span class="g">S-5!</span><span class="tag">The Right Way</span></div>
+        <h1>Contact S-5!</h1>
+        <p class="sub">Have a product question, project challenge, or need help choosing the right S-5! solution? Fill out the form and our support team will connect you with expert guidance.</p>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="firstname">First Name <span class="req">*</span></label>
+            <input id="firstname" name="firstname" type="text" required>
+          </div>
+          <div class="field">
+            <label for="lastname">Last Name <span class="req">*</span></label>
+            <input id="lastname" name="lastname" type="text" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="mobilephone">Mobile phone number</label>
+            <input id="mobilephone" name="mobilephone" type="tel">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="company">Company name</label>
+          <input id="company" name="company" type="text">
+        </div>
+        <div class="field">
+          <label for="layout">Layout Assistance</label>
+          <select id="layout" name="layout_assistance">
+            <option value="" selected>Please Select</option>
+            <option>Solar/PV Layout</option>
+            <option>Snowguard Layout</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brief_message">Description</label>
+          <textarea id="brief_message" name="brief_message" placeholder="Tell us about your roof profile, project, and question in as much detail as possible."></textarea>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <div class="success" id="success">
+      <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>Thanks for submitting the form.</h2>
+      <p>Our support team will be in touch shortly.</p>
+    </div>
+  </div>
+<script>
+  // Demo only: no data is sent anywhere; submit just shows the success state.
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formWrap').style.display='none';
+    document.getElementById('success').style.display='block';
+  });
+</script>
+</body>
+</html>
